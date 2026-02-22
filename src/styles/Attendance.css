@@ -1,0 +1,68 @@
+.attendance-date {
+  margin-bottom: 16px;
+}
+
+.attendance-date label {
+  margin-right: 8px;
+}
+
+.attendance-date input {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+}
+
+.attendance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.attendance-card {
+  padding: 12px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.attendance-card-name {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.attendance-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.attendance-card-actions button {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-present {
+  background: #22c55e;
+  color: #fff;
+}
+
+.btn-present:hover:not(:disabled) {
+  background: #16a34a;
+}
+
+.btn-absent {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn-absent:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.attendance-card-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

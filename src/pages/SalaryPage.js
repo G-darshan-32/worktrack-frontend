@@ -28,11 +28,19 @@ function SalaryPage() {
     load();
   }, [month]);
 
+  const totalPayout = data.summaries.reduce((sum, s) => sum + s.totalSalary, 0);
+
   return (
     <section className="page">
-      <h1>Salary Summary</h1>
+      <div className="page-header">
+        <div>
+          <h1>Salary</h1>
+          <p className="page-subtitle">Days worked × per day rate</p>
+        </div>
+      </div>
+
       <div className="salary-month-picker">
-        <label htmlFor="salary-month">Month:</label>
+        <label htmlFor="salary-month">Month</label>
         <input
           id="salary-month"
           type="month"
@@ -40,39 +48,38 @@ function SalaryPage() {
           onChange={(e) => setMonth(e.target.value)}
         />
       </div>
+
       {error && <p className="error-text">{error}</p>}
+
+      {!isLoading && data.summaries.length > 0 && (
+        <div className="salary-summary-card" style={{ marginBottom: 18 }}>
+          <div className="salary-summary-label">Total Payout · {month}</div>
+          <div className="salary-summary-amount">₹{totalPayout.toFixed(2)}</div>
+          <div className="salary-summary-meta">{data.summaries.length} employees</div>
+        </div>
+      )}
+
       {isLoading ? (
-        <p>Loading...</p>
+        <p style={{ textAlign: "center", color: "#a0aec0", padding: "32px 0" }}>Loading...</p>
       ) : (
-        <>
-          <table className="employee-table">
-            <thead>
-              <tr>
-                <th>ID No</th>
-                <th>Name</th>
-                <th>Role</th>
-                <th>Salary Type</th>
-                <th>Present Days</th>
-                <th>Total Salary</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.summaries.map((s) => (
-                <tr key={s.employeeId}>
-                  <td>{s.idNo || "—"}</td>
-                  <td>{s.name}</td>
-                  <td>{s.role}</td>
-                  <td>{s.salaryType}</td>
-                  <td>{s.presentDays}</td>
-                  <td>{s.totalSalary.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="salary-cards">
+          {data.summaries.map((s) => (
+            <div key={s.employeeId} className="salary-row-card">
+              <div className="salary-row-top">
+                <div className="salary-row-name">{s.name}</div>
+                <div className="salary-amount">₹{s.totalSalary.toFixed(2)}</div>
+              </div>
+              <div className="salary-row-meta">
+                <span>{s.idNo || "—"}</span>
+                <span>{s.presentDays} days present</span>
+                <span>₹{s.perDaySalary}/day</span>
+              </div>
+            </div>
+          ))}
           {data.summaries.length === 0 && (
-            <p className="employee-empty">No employees.</p>
+            <p className="employee-empty">No data for this month.</p>
           )}
-        </>
+        </div>
       )}
     </section>
   );

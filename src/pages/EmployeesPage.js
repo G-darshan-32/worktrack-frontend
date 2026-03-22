@@ -21,16 +21,22 @@ function EmployeesPage() {
         setIsLoading(false);
       }
     }
-
     loadEmployees();
   }, []);
 
   return (
     <section className="page">
-      <h1>Employees</h1>
-      {isLoading && <p>Loading employees...</p>}
+      <div className="page-header">
+        <div>
+          <h1>Employees</h1>
+          <p className="page-subtitle">{employees.length} staff members</p>
+        </div>
+      </div>
       {error && <p className="error-text">{error}</p>}
-      {!isLoading && !error && <EmployeeList employees={employees} />}
+      {isLoading
+        ? <p style={{ textAlign: "center", color: "#a0aec0", padding: "32px 0" }}>Loading...</p>
+        : <EmployeeList employees={employees} />
+      }
     </section>
   );
 }

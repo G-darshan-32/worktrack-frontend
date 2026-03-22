@@ -24,7 +24,12 @@ function AddEmployeePage() {
 
   return (
     <section className="page">
-      <h1>Add Employee</h1>
+      <div className="page-header">
+        <div>
+          <h1>Add Employee</h1>
+          <p className="page-subtitle">Register a new staff member</p>
+        </div>
+      </div>
       {error && <p className="error-text">{error}</p>}
       <EmployeeForm onSubmit={handleCreate} isSubmitting={isSubmitting} />
     </section>

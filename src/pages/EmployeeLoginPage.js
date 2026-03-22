@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { employeeLogin } from "../api";
 import "../styles/App.css";
 import "../styles/Form.css";
+import "../styles/Employee.css";
 
 function EmployeeLoginPage() {
   const navigate = useNavigate();
@@ -32,9 +33,24 @@ function EmployeeLoginPage() {
 
   return (
     <section className="page">
-      <h1>Employee Login</h1>
-      <p className="employee-login-desc">Log in with your Employee ID and password to view your attendance and salary.</p>
-      {error && <p className="error-text">{error}</p>}
+      <div style={{ textAlign: "center", marginBottom: 28, paddingTop: 12 }}>
+        <div style={{
+          width: 64, height: 64, borderRadius: "50%",
+          background: "linear-gradient(135deg, #38b2ac, #4299e1)",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          margin: "0 auto 14px auto"
+        }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="30" height="30">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <h1>Employee Login</h1>
+        <p className="employee-login-desc">View your attendance and salary details</p>
+      </div>
+
+      {error && <p className="error-text" style={{ textAlign: "center" }}>{error}</p>}
+
       <form className="form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="idNo">Employee ID</label>

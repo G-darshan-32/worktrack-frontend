@@ -7,28 +7,25 @@ function EmployeeList({ employees }) {
   }
 
   return (
-    <table className="employee-table">
-      <thead>
-        <tr>
-          <th>ID No</th>
-          <th>Name</th>
-          <th>Role</th>
-          <th>Salary Type</th>
-          <th>Salary Amount</th>
-        </tr>
-      </thead>
-      <tbody>
-        {employees.map((employee) => (
-          <tr key={employee.id}>
-            <td>{employee.idNo || "—"}</td>
-            <td>{employee.name}</td>
-            <td>{employee.role}</td>
-            <td>{employee.salaryType}</td>
-            <td>{employee.salaryAmount}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="employee-list">
+      {employees.map((emp) => {
+        const initials = emp.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        return (
+          <div key={emp.id} className="employee-list-card">
+            <div className="employee-avatar">{initials}</div>
+            <div className="employee-info">
+              <div className="employee-name">{emp.name}</div>
+              <div className="employee-meta">{emp.idNo || "—"} · {emp.role}</div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#38b2ac" }}>
+                ₹{emp.salaryAmount}/day
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

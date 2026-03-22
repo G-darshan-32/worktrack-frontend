@@ -48,8 +48,7 @@ function EmployeeDashboardPage() {
   if (loading) {
     return (
       <section className="page">
-        <h1>My Dashboard</h1>
-        <p>Loading...</p>
+        <p style={{ textAlign: "center", color: "#a0aec0", padding: "60px 0" }}>Loading...</p>
       </section>
     );
   }
@@ -57,8 +56,7 @@ function EmployeeDashboardPage() {
   if (error) {
     return (
       <section className="page">
-        <h1>My Dashboard</h1>
-        <p className="error-text">{error}</p>
+        <p className="error-text" style={{ textAlign: "center" }}>{error}</p>
         <button type="button" className="form-submit" onClick={() => navigate("/employee/login")}>
           Go to Login
         </button>
@@ -66,60 +64,80 @@ function EmployeeDashboardPage() {
     );
   }
 
+  const empName = attendance?.employee?.name || "Employee";
+  const empId = attendance?.employee?.idNo || "";
+  const initials = empName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
   return (
     <section className="page">
+      {/* Header */}
       <div className="employee-dashboard-header">
-        <h1>My Dashboard</h1>
-        <button type="button" className="btn-logout" onClick={handleLogout}>
-          Logout
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{
+            width: 46, height: 46, borderRadius: "50%",
+            background: "linear-gradient(135deg, #38b2ac, #4299e1)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            color: "#fff", fontWeight: 700, fontSize: "1rem"
+          }}>{initials}</div>
+          <div>
+            <h1 style={{ fontSize: "1.1rem" }}>{empName}</h1>
+            <p className="page-subtitle">{empId}</p>
+          </div>
+        </div>
+        <button type="button" className="btn-logout" onClick={handleLogout}>Logout</button>
       </div>
 
-      {attendance && (
-        <div className="dashboard-section">
-          <h2>{attendance.employee?.name} ({attendance.employee?.idNo})</h2>
-        </div>
-      )}
-
+      {/* Salary card */}
       {salary && (
-        <div className="dashboard-section">
-          <h2>Salary for {salary.month}</h2>
-          <div className="salary-card">
-            <p><strong>Salary Type:</strong> {salary.salaryType}</p>
-            <p><strong>Base Amount:</strong> {salary.salaryAmount}</p>
-            <p><strong>Present Days:</strong> {salary.presentDays}</p>
-            <p><strong>Total Earned:</strong> {salary.totalSalary.toFixed(2)}</p>
+        <div className="salary-summary-card">
+          <div className="salary-summary-label">Total Earned · {salary.month}</div>
+          <div className="salary-summary-amount">₹{salary.totalSalary.toFixed(2)}</div>
+          <div className="salary-summary-meta">{salary.presentDays} days present · ₹{salary.perDaySalary}/day</div>
+        </div>
+      )}
+
+      {/* Month picker */}
+      <div className="salary-month-picker">
+        <label htmlFor="dash-month">Month</label>
+        <input
+          id="dash-month"
+          type="month"
+          value={month}
+          onChange={(e) => setMonth(e.target.value)}
+        />
+      </div>
+
+      {/* Salary breakdown */}
+      {salary && (
+        <div className="card">
+          <h2>Salary Breakdown</h2>
+          <div className="salary-detail-row">
+            <span className="salary-detail-label">Per Day Salary</span>
+            <span className="salary-detail-value">₹{salary.perDaySalary}</span>
           </div>
-          <div className="salary-month-picker">
-            <label>View another month:</label>
-            <input
-              type="month"
-              value={month}
-              onChange={(e) => setMonth(e.target.value)}
-            />
+          <div className="salary-detail-row">
+            <span className="salary-detail-label">Days Present</span>
+            <span className="salary-detail-value">{salary.presentDays}</span>
+          </div>
+          <div className="salary-detail-row">
+            <span className="salary-detail-label">Total Earned</span>
+            <span className="salary-detail-value" style={{ color: "#38b2ac" }}>₹{salary.totalSalary.toFixed(2)}</span>
           </div>
         </div>
       )}
 
-      {attendance && attendance.attendance?.length > 0 && (
-        <div className="dashboard-section">
+      {/* Attendance history */}
+      {attendance?.attendance?.length > 0 && (
+        <div className="card">
           <h2>Attendance History</h2>
-          <table className="employee-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {attendance.attendance.map((r) => (
-                <tr key={r.id}>
-                  <td>{new Date(r.date).toLocaleDateString()}</td>
-                  <td>{r.status}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {attendance.attendance.map((r) => (
+            <div key={r.id} className="att-history-row">
+              <span style={{ color: "#4a5568" }}>{new Date(r.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+              <span className={`badge ${r.status === "PRESENT" ? "badge-green" : "badge-red"}`}>
+                {r.status === "PRESENT" ? "Present" : "Absent"}
+              </span>
+            </div>
+          ))}
         </div>
       )}
 

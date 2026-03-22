@@ -1,0 +1,76 @@
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 16px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.home-card:active {
+  transform: scale(0.97);
+}
+
+.home-card-teal  { background: linear-gradient(135deg, #38b2ac, #2c7a7b); }
+.home-card-blue  { background: linear-gradient(135deg, #4299e1, #2b6cb0); }
+.home-card-purple{ background: linear-gradient(135deg, #9f7aea, #6b46c1); }
+.home-card-green { background: linear-gradient(135deg, #48bb78, #276749); }
+
+.home-card-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.home-card-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+}
+
+.home-card-label {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.home-card-sub {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.home-employee-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: #ffffff;
+  border: 2px solid #38b2ac;
+  border-radius: 14px;
+  color: #38b2ac;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.home-employee-login-btn:hover {
+  background: #e6fffa;
+}

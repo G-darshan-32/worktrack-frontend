@@ -8,12 +8,14 @@ import AttendancePage from "./pages/AttendancePage";
 import SalaryPage from "./pages/SalaryPage";
 import EmployeeLoginPage from "./pages/EmployeeLoginPage";
 import EmployeeDashboardPage from "./pages/EmployeeDashboardPage";
+import AdminLoginPage from "./pages/AdminLoginPage";
 
 function App() {
   return (
     <Layout>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/employees" element={<EmployeesPage />} />
         <Route path="/employees/new" element={<AddEmployeePage />} />
         <Route path="/attendance" element={<AttendancePage />} />

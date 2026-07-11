@@ -1,11 +1,18 @@
 import React from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "../styles/NavBar.css";
 
 function NavBar() {
   const location = useLocation();
-  const isEmployeeView =
-    location.pathname.startsWith("/employee/");
+  const navigate = useNavigate();
+  const isEmployeeView = location.pathname.startsWith("/employee/");
+  const token = window.localStorage.getItem("token");
+  const isLoggedIn = !!token;
+
+  function handleLogout() {
+    window.localStorage.removeItem("token");
+    navigate("/admin/login");
+  }
 
   return (
     <>
@@ -15,6 +22,11 @@ function NavBar() {
           Work<span>Track</span>
         </div>
         <div className="topbar-actions">
+          {!isEmployeeView && (
+            isLoggedIn
+              ? <button onClick={handleLogout} style={{ background: "none", border: "1px solid #e2e8f0", borderRadius: 6, padding: "4px 12px", cursor: "pointer", fontSize: 13, color: "#4a5568" }}>Logout</button>
+              : <NavLink to="/admin/login" style={{ background: "none", border: "1px solid #e2e8f0", borderRadius: 6, padding: "4px 12px", fontSize: 13, color: "#4a5568", textDecoration: "none" }}>Admin Login</NavLink>
+          )}
           <div className="topbar-avatar">W</div>
         </div>
       </header>

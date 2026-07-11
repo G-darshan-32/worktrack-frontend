@@ -5,7 +5,7 @@ import "../styles/NavBar.css";
 function NavBar() {
   const location = useLocation();
   const navigate = useNavigate();
-  const isEmployeeView = location.pathname.startsWith("/employee/");
+  const isEmployeeView = location.pathname === "/employee/dashboard";
   const token = window.localStorage.getItem("token");
   const isLoggedIn = !!token;
 
